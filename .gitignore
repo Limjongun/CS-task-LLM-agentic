@@ -1,0 +1,41 @@
+# Model binaries & Hugging Face caches (unduh lokal via hf CLI — lihat README.md)
+*.gguf
+*.ggml
+*.safetensors
+*.bin
+models/llm/
+models/rag/
+models/optional/
+models/**/.cache/
+
+# Local llama.cpp CUDA binaries & DLLs (pasang lewat scripts/install_llama_cuda.ps1)
+bin/
+
+# Python virtual environment & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend dependencies & build output
+web/node_modules/
+web/dist/
+npm-debug.log*
+
+# Generated runtime SQLite databases (otomatis dibuat saat startup dari seed_tokokita.py & data/sop/)
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+*.db
+
+# Secrets, logs, OS & IDE files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,1 @@
+"""Tools deterministik & database guard."""

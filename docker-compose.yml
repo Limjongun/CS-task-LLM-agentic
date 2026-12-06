@@ -1,0 +1,32 @@
+# Orkestra-CS Docker Compose
+# Catatan Windows + GPU 6 GB: Disarankan menjalankan `llama-server` secara NATIVE di Windows
+# (via scripts/start_llama_servers.ps1) agar overhead WSL2 nol & VRAM RTX 4050 maksimal,
+# sementara `api` mengaksesnya lewat host.docker.internal:8080.
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ORKESTRA_MODE=auto
+      - LLAMA_ROUTER_URL=http://host.docker.internal:8080
+      - LLAMA_EMBED_URL=http://host.docker.internal:8081
+      - LLAMA_RERANK_URL=http://host.docker.internal:8082
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/app/data
+      - ./prompts:/app/prompts
+      - ./models:/app/models
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - api

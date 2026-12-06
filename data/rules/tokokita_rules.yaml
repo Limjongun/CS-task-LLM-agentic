@@ -1,0 +1,70 @@
+# SOP-as-Code: Aturan Deterministik TokoKita
+# Dijalankan oleh backend/tools/policy_engine.py (NON-LLM)
+version: "2.1"
+reference_date: "2026-12-03"
+
+shipping:
+  sop_id: "SOP-SHP-01"
+  pasal_sla: "SOP-SHP-01#pasal-1"
+  pasal_delay: "SOP-SHP-01#pasal-2"
+  pasal_ongkir: "SOP-SHP-01#pasal-3"
+  sla_days:
+    jabodetabek_reguler: 3
+    jawa_reguler: 4
+    luar_jawa_reguler: 7
+    express: 2
+  delay_voucher_threshold_days: 2
+  delay_voucher_amount_idr: 15000
+  lost_package_threshold_days: 7
+  free_shipping_min_order_idr: 150000
+  free_shipping_max_subsidy_jawa_idr: 20000
+  free_shipping_max_subsidy_luar_jawa_idr: 30000
+
+returns:
+  sop_id: "SOP-RET-03"
+  pasal_window: "SOP-RET-03#pasal-1"
+  pasal_eligibility: "SOP-RET-03#pasal-2"
+  pasal_shipping: "SOP-RET-03#pasal-3"
+  window_days_by_category:
+    elektronik: 3
+    aksesoris_elektronik: 3
+    fashion: 7
+    rumah_tangga: 7
+    default: 7
+  seller_fault_reasons:
+    - "rusak"
+    - "cacat"
+    - "salah_kirim"
+    - "kurang"
+
+refunds:
+  sop_id: "SOP-REF-02"
+  pasal_amount: "SOP-REF-02#pasal-1"
+  pasal_eta: "SOP-REF-02#pasal-2"
+  pasal_auth: "SOP-REF-02#pasal-3"
+  high_value_escalation_idr: 1000000
+  eta_business_days:
+    ovo: "1-2 hari kerja"
+    gopay: "1-2 hari kerja"
+    dana: "1-2 hari kerja"
+    shopeepay: "1-2 hari kerja"
+    bank_transfer: "2-3 hari kerja"
+    kartu_kredit: "7-14 hari kerja"
+    default: "2-3 hari kerja"
+
+warranty:
+  sop_id: "SOP-GAR-04"
+  pasal_duration: "SOP-GAR-04#pasal-1"
+  duration_days_by_category:
+    elektronik: 365
+    aksesoris_elektronik: 90
+    fashion: 0
+    rumah_tangga: 0
+    default: 0
+
+escalation:
+  sop_id: "SOP-ESK-05"
+  pasal_criteria: "SOP-ESK-05#pasal-1"
+  high_value_order_idr: 1000000
+  repeat_complaint_threshold: 2
+  min_router_confidence: 0.55

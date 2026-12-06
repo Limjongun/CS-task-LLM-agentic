@@ -1,0 +1,120 @@
+# Orkestra-CS Model Registry & Pool Configuration (RTX 4050 6 GB VRAM)
+runtime:
+  mode: auto # auto | live | mock (auto falls back to mock if llama-server unreachable)
+  llama_router_url: "http://127.0.0.1:8080"
+  llama_embed_url: "http://127.0.0.1:8081"
+  llama_rerank_url: "http://127.0.0.1:8082"
+  vram_budget_mb: 6141
+  max_loaded_gpu_models: 2
+  gatekeeper_on_cpu: true # Rekomendasi RTX 4050 Laptop: 0.8B di CPU menghilangkan swap per pesan
+  speculative_ram_preload: true
+  default_token_budget: 4000
+  node_timeout_seconds: 45
+  max_auditor_revisions: 2
+
+models:
+  qwen35-4b:
+    display_name: "Qwen3.5-4B Instruct (Q4_K_M)"
+    file: "llm/Qwen3.5-4B-Q4_K_M.gguf"
+    slot: "A"
+    resident: true
+    device: "gpu"
+    ctx_size: 6144
+    est_vram_mb: 3300
+    size_mb: 2805
+    params_b: 4.0
+    enable_thinking: false
+    temperature: 0.2
+
+  qwen35-2b:
+    display_name: "Qwen3.5-2B Instruct (Q4_K_M)"
+    file: "llm/Qwen3.5-2B-Q4_K_M.gguf"
+    slot: "B"
+    resident: false
+    device: "gpu"
+    ctx_size: 4096
+    est_vram_mb: 1650
+    size_mb: 1310
+    params_b: 2.0
+    enable_thinking: false
+    temperature: 0.1
+
+  qwen35-0.8b-cpu:
+    display_name: "Qwen3.5-0.8B Instruct (Q4_K_M - CPU)"
+    file: "llm/Qwen3.5-0.8B-Q4_K_M.gguf"
+    slot: "CPU"
+    resident: true
+    device: "cpu"
+    ctx_size: 2048
+    est_vram_mb: 0
+    size_mb: 540
+    params_b: 0.8
+    enable_thinking: false
+    temperature: 0.0
+
+  qwen35-0.8b-gpu:
+    display_name: "Qwen3.5-0.8B Instruct (Q4_K_M - Slot B GPU)"
+    file: "llm/Qwen3.5-0.8B-Q4_K_M.gguf"
+    slot: "B"
+    resident: false
+    device: "gpu"
+    ctx_size: 2048
+    est_vram_mb: 780
+    size_mb: 540
+    params_b: 0.8
+    enable_thinking: false
+    temperature: 0.0
+
+  gemma4-e2b:
+    display_name: "Gemma 4 E2B Instruct (Q4_K_M)"
+    file: "optional/gemma-4-E2B-it-Q4_K_M.gguf"
+    slot: "B"
+    resident: false
+    device: "gpu"
+    ctx_size: 4096
+    est_vram_mb: 3400
+    size_mb: 3185
+    params_b: 5.1
+    enable_thinking: false
+    temperature: 0.3
+
+  merak-7b-v4:
+    display_name: "Merak-7B v4 (Q4_K_M Baseline)"
+    file: "optional/Merak-7B-v4-model-Q4_K_M.gguf"
+    slot: "SOLO"
+    resident: false
+    device: "gpu"
+    ctx_size: 4096
+    est_vram_mb: 4700
+    size_mb: 4475
+    params_b: 7.0
+    enable_thinking: false
+    temperature: 0.3
+
+rag_models:
+  embedding:
+    id: "bge-m3"
+    gguf_file: "rag/bge-m3-Q8_0.gguf"
+    hf_dir: "rag/bge-m3"
+    fallback_hf: "intfloat/multilingual-e5-small"
+    device: "cpu"
+  reranker:
+    id: "bge-reranker-v2-m3"
+    gguf_file: "rag/bge-reranker-v2-m3-Q8_0.gguf"
+    hf_dir: "rag/bge-reranker-v2-m3"
+    device: "cpu"
+
+agent_assignments:
+  gatekeeper: "qwen35-0.8b-cpu"
+  router: "qwen35-2b"
+  planner: "qwen35-4b"
+  librarian: "qwen35-2b"
+  analyst: "qwen35-4b"
+  writer: "qwen35-4b"
+  auditor: "qwen35-2b"
+  handoff: "qwen35-2b"
+
+store_vars:
+  nama_toko: "TokoKita"
+  gaya_bahasa: "ramah, sopan, ringkas, dan empatik (Bahasa Indonesia)"
+  jam_operasional: "Senin–Minggu, 08.00–21.00 WIB"
